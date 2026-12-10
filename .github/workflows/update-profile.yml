@@ -25,10 +25,14 @@ jobs:
               r = subprocess.run(['gh', 'api', endpoint], capture_output=True, text=True, check=True)
               return json.loads(r.stdout)
 
-          newest = gh_api('orgs/Jamf-Concepts/repos?sort=created&direction=desc&type=public&per_page=6')
+          def public_only(repos):
+              # type=public can still return internal repos for org-token callers
+              return [r for r in repos if r.get('visibility') == 'public' and not r.get('private')]
+
+          newest = public_only(gh_api('orgs/Jamf-Concepts/repos?sort=created&direction=desc&type=public&per_page=30'))[:6]
           newest_names = {r['name'] for r in newest}
 
-          recent_raw = gh_api('orgs/Jamf-Concepts/repos?sort=pushed&direction=desc&type=public&per_page=15')
+          recent_raw = public_only(gh_api('orgs/Jamf-Concepts/repos?sort=pushed&direction=desc&type=public&per_page=30'))
           recent = [r for r in recent_raw if r['name'] not in newest_names][:6]
 
           def make_table(repos):
