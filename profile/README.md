@@ -19,7 +19,6 @@ Concepts come in many forms: native apps for Apple platforms, web apps, utilitie
 <table>
 <tr>
 <td width="33%" valign="top"><a href="https://github.com/Jamf-Concepts/the-onboarding-tool"><b>the-onboarding-tool</b></a><br/>A native macOS app for building, previewing, and exporting Jamf Setup Manager and Setup Checklist onboarding configurations through a guided form editor<br/>⭐ 26</td>
-<td width="33%" valign="top"><a href="https://github.com/Jamf-Concepts/agent-skills"><b>agent-skills</b></a><br/>Packaged skills that give AI agents working knowledge of the Jamf platform. Each one covers a single task or product area, so agents operate with Jamf context rather than without.<br/>⭐ 1</td>
 <td width="33%" valign="top"><a href="https://github.com/Jamf-Concepts/scope-map"><b>scope-map</b></a><br/>Jamf Pro Server Scope Visualizer<br/>⭐ 52</td>
 </tr>
 <tr>
